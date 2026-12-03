@@ -14,19 +14,25 @@ import config
 
 def get_connexion(db_path=None):
     """Ouvre une connexion (config.DB_PATH par défaut, ":memory:" pour les tests).
-
+    
     Active row_factory = sqlite3.Row et PRAGMA foreign_keys = ON. Retourne la connexion.
     """
-    # TODO (étape 5)
-    raise NotImplementedError
+    if db_path is None:
+        db_path = config.DB_PATH
+    connexion = sqlite3.connect(db_path)
+    connexion.row_factory = sqlite3.Row
+    connexion.execute("PRAGMA foreign_keys = ON") 
+    return connexion
 
 
 def initialiser_base(connexion):
     """Lit config.SCHEMA_PATH et exécute le script (executescript)."""
-    # TODO (étape 5)
-    raise NotImplementedError
+    path = config.SCHEMA_PATH
+    contenu_fichier = path.read_text(encoding="utf-8")
+    
+    return connexion.executescript(contenu_fichier)
 
-
+    
 def vider_tables(connexion):
     """Supprime toutes les ventes puis tous les produits (pourquoi dans cet ordre ?). Pas de commit()."""
     # TODO (étape 5)
