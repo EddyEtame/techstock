@@ -8,13 +8,10 @@ import config
 
 
 def lire_csv(chemin):
-    """Lit un fichier CSV (séparateur config.SEPARATEUR, encodage UTF-8).
-
-    Retourne une liste de dictionnaires (une entrée par ligne, clés = noms de colonnes).
-    Lève FileNotFoundError avec un message clair si le fichier n'existe pas.
-    """
-    # TODO (étape 3)
-    raise NotImplementedError
+    with open(chemin, encoding="utf-8", newline="") as fichier:
+        lecteur = csv.DictReader(fichier, delimiter=config.SEPARATEUR)
+        lignes = list(lecteur)
+    return lignes
 
 
 def ecrire_csv(chemin, lignes, colonnes):

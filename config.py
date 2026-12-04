@@ -39,7 +39,7 @@ CATEGORIES = {
     "accessoire" : "Accessoire",
     "impression":"Impression",
     "périphérique": "Périphérique" ,  
-    "periphérique": "Péripherique" ,
+  "peripherique": "Périphérique",
     "réseau":"Réseau",
     "reseau":"Réseau",
     "energie":"Énergie",
