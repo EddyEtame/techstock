@@ -39,12 +39,10 @@ def vider_tables(connexion):
     connexion.execute("DELETE FROM ventes")
     connexion.execute("DELETE FROM produits")
 
-
 def inserer_produit(connexion, produit):
     """Insère un produit (dict propre issu de valider_produit). Retourne l'id créé. Pas de commit()."""
     new = connexion.execute("INSERT INTO produits (reference, nom, quantite, prix, seuil_alerte, categorie, fournisseur) VALUES (?, ?, ?, ?, ?, ?, ?)", (produit["reference"], produit["nom"], produit["quantite"], produit["prix"], produit["seuil_alerte"], produit["categorie"], produit["fournisseur"]),)
     return new.lastrowid
-
 
 def lister_produits(connexion):
     """Retourne tous les produits triés par référence."""
@@ -52,14 +50,12 @@ def lister_produits(connexion):
     show = connexion.execute("SELECT * FROM produits ORDER BY reference")
     return show.fetchall()
 
-
 def trouver_par_reference(connexion, reference):
     """Retourne le produit (sqlite3.Row) ou None."""
     # TODO (étape 5)
     search = connexion.execute("SELECT * FROM produits WHERE reference = ?", (reference,),)
 
     return search.fetchone()
-
 
 def rechercher_produits(connexion, mot_cle):
     """Produits dont le nom OU la catégorie contient mot_cle, triés par nom.
@@ -85,7 +81,6 @@ def modifier_quantite(connexion, produit_id, quantite):
     # TODO (étape 6)
     changement = connexion.execute("UPDATE produits SET quantite = ? WHERE id = ?", (quantite, produit_id))
 
-
 def inserer_vente(connexion, produit_id, date_vente, quantite, prix_unitaire):
     """Insère une vente. Pas de commit()."""
     # TODO (étape 6)
@@ -101,18 +96,25 @@ def produits_en_alerte(connexion):
     
     return alerts.fetchall()
 
-
+    
 def chiffre_affaires_total(connexion):
     """Somme de quantite * prix_unitaire sur toutes les ventes (0 s'il n'y en a aucune)."""
     # TODO (étape 7)
-    raise NotImplementedError
+    ca = connexion.execute("SELECT SUM(prix_unitaire * quantite) FROM ventes").fetchone()[0]
+    if ca is None:
+       ca = 0
 
+    return ca
 
+    
 def valeur_stock(connexion):
     """Somme de prix * quantite sur tous les produits."""
     # TODO (étape 7)
-    raise NotImplementedError
+    valeur_stock = connexion.execute("SELECT SUM(prix * quantite) FROM produits").fetchone()[0]
+    if valeur_stock is None:
+       valeur_stock = 0
 
+    return valeur_stock
 
 # ---------------------------------------------------------------- BONUS
 def modifier_prix(connexion, reference, prix):
