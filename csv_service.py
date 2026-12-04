@@ -20,12 +20,8 @@ def lire_csv(chemin):
 
 
 def ecrire_csv(chemin, lignes, colonnes):
-    """Écrit une liste de dictionnaires dans un fichier CSV avec un en-tête.
-
-    chemin  : Path du fichier à créer (le dossier parent est créé s'il n'existe pas)
-    lignes  : liste de dictionnaires
-    colonnes: liste des noms de colonnes, dans l'ordre souhaité
-    Astuce : DictWriter(..., extrasaction="ignore") ignore les clés en trop.
-    """
-    # TODO (étape 3)
-    raise NotImplementedError
+    chemin.parent.mkdir(parents=True, exist_ok=True)
+    with open(chemin, "w", encoding="utf-8", newline="") as fichier:
+        ecrivain = csv.DictWriter(fichier, fieldnames=colonnes, delimiter=config.SEPARATEUR, extrasaction="ignore")
+        ecrivain.writeheader()
+        ecrivain.writerows(lignes)
