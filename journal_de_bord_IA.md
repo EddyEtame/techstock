@@ -5,9 +5,9 @@
 | Heure | Étape | Agent | Prompt envoyé (résumé) | Réponse retenue | Ce que nous avons modifié / rejeté et pourquoi |
 |---|---|---|---|---|---|
 | 09h20 | 1 | PO | « Quelles fonctionnalités sont indispensables ? » | Priorisation MoSCoW | Nous avons gardé l'export CSV en Should car… |
-| | | | | | |
-| | | | | | |
-| | | | | | |
+| 03/12 vers 12h | 1 | Claude | Aide pour comprendre et écrire les User Stories | 5 User Stories | Nos idées, mises en forme par l'IA |
+| 04/12 vers 11h | 3 | Claude | Aide pour config.py et csv_service.py | Exemples de code courts et liste des catégories | Exemples adaptés à notre projet |
+| 04/12 vers 11h45 | 1 | PO | « Manque-t-il une User Story importante ? » | Ajout de la valeur du stock et des critères | Doublon : on garde la première ligne, Camille rejetait les deux |
 | | | | | | |
 | | | | | | |
 
