@@ -27,5 +27,35 @@ FOURNISSEUR_DEFAUT = "Inconnu"
 CATEGORIES = {
     "écran": "Écran",
     "ecran": "Écran",
+    
+
+    "câble": "Câble",
+    "cable": "Câble",
+    
+    "audio":"Audio",
+
+    "stockage":"Stockage",
+    "composant": "Composant",
+    "accessoire" : "Accessoire",
+    "impression":"Impression",
+    "périphérique": "Périphérique" ,  
+    "periphérique": "Périphérique" ,
+    "réseau":"Réseau",
+    "reseau":"Réseau",
+    "energie":"Énergie",
+    "énergie":"Énergie",
+    
+
+     
+
+
+    
+    
+    
+    
+    
     # ...
+
+
+
 }
