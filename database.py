@@ -36,25 +36,29 @@ def initialiser_base(connexion):
 def vider_tables(connexion):
     """Supprime toutes les ventes puis tous les produits (pourquoi dans cet ordre ?). Pas de commit()."""
     # TODO (étape 5)
-    raise NotImplementedError
+    connexion.execute("DELETE FROM ventes")
+    connexion.execute("DELETE FROM produits")
 
 
 def inserer_produit(connexion, produit):
     """Insère un produit (dict propre issu de valider_produit). Retourne l'id créé. Pas de commit()."""
-    # TODO (étape 5)
-    raise NotImplementedError
+    new = connexion.execute("INSERT INTO produits (reference, nom, quantite, prix, seuil_alerte, categorie, fournisseur) VALUES (?, ?, ?, ?, ?, ?, ?)", (produit["reference"], produit["nom"], produit["quantite"], produit["prix"], produit["seuil_alerte"], produit["categorie"], produit["fournisseur"]),)
+    return new.lastrowid
 
 
 def lister_produits(connexion):
     """Retourne tous les produits triés par référence."""
     # TODO (étape 5)
-    raise NotImplementedError
+    show = connexion.execute("SELECT * FROM produits ORDER BY reference")
+    return show.fetchall()
 
 
 def trouver_par_reference(connexion, reference):
     """Retourne le produit (sqlite3.Row) ou None."""
     # TODO (étape 5)
-    raise NotImplementedError
+    search = connexion.execute("SELECT * FROM produits WHERE reference = ?", (reference,),)
+
+    return search.fetchone()
 
 
 def rechercher_produits(connexion, mot_cle):
@@ -66,7 +70,14 @@ def rechercher_produits(connexion, mot_cle):
     Piste : récupérer les produits puis filtrer en Python avec .casefold().
     """
     # TODO (étape 5)
-    raise NotImplementedError
+    mot_cle = mot_cle.casefold()
+    trouves = []
+    list_by_names = connexion.execute("SELECT * FROM produits ORDER BY nom")
+    for list_by_name in list_by_names:
+        if mot_cle in list_by_name["nom"].casefold() or mot_cle in list_by_name["categorie"].casefold():
+            trouves.append(list_by_name)
+
+    return trouves
 
 
 def modifier_quantite(connexion, produit_id, quantite):
